@@ -1,0 +1,935 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARM / CONTROL</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 15px;
+}
+
+.phone {
+    width: 100%;
+    max-width: 390px;
+    min-height: 700px;
+    background: white;
+    border: 5px solid #242424;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.screen {
+    display: none;
+    min-height: 690px;
+    background: white;
+}
+
+.screen.active {
+    display: block;
+}
+
+.blue-header {
+    background: #173b9e;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 12px;
+    min-height: 70px;
+}
+
+.blue-header h2 {
+    font-size: 20px;
+    font-weight: normal;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 10px 8px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.nav-btn.active {
+    background: #484bc1;
+}
+
+.red-line {
+    height: 6px;
+    background: #e52d32;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* LOGIN */
+
+.login-top {
+    height: 390px;
+    background-color: #173b9e;
+    color: white;
+    padding: 18px;
+    background-image:
+      linear-gradient(#ffffff12 1px, transparent 1px),
+      linear-gradient(90deg,#ffffff12 1px,transparent 1px);
+    background-size: 30px 30px;
+}
+
+.brand {
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.login-title {
+    font-size: 42px;
+    margin-top: 55px;
+    line-height: 1.1;
+}
+
+.arm-art {
+    width: 100%;
+    height: 170px;
+    margin-top: 10px;
+}
+
+.login-form {
+    padding: 20px;
+}
+
+.login-form label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.login-form input {
+    width: 100%;
+    height: 40px;
+    margin-bottom: 15px;
+    background: #dedede;
+    border: 2px solid #484bb8;
+    padding: 10px;
+}
+
+.red-btn {
+    background: #e52d32;
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 20px;
+}
+
+.full {
+    width: 100%;
+}
+
+.forgot {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 11px;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ANGLES */
+
+.angle-panel {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    background: #e0e4ed;
+    color: #102b78;
+    border-bottom: 3px solid #173b9e;
+}
+
+.angle {
+    text-align: center;
+    padding: 12px 2px;
+    border-right: 3px solid #173b9e;
+}
+
+.angle small {
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.angle strong {
+    display: block;
+    font-size: 25px;
+}
+
+/* JOYSTICK */
+
+.control-area {
+    padding: 35px 17px;
+}
+
+.joystick-layout {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.joystick {
+    width: 72%;
+    aspect-ratio: 1;
+    background: #dce1ed;
+    border: 3px solid #173b9e;
+    position: relative;
+    touch-action: none;
+    overflow: hidden;
+}
+
+.joystick::before {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 100%;
+    left: 50%;
+    background: #a0a8bd;
+}
+
+.joystick::after {
+    content: "";
+    position: absolute;
+    height: 1px;
+    width: 100%;
+    top: 50%;
+    background: #a0a8bd;
+}
+
+.joy-center {
+    width: 55px;
+    height: 55px;
+    background: #a32429;
+    border: 3px solid white;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%,-50%);
+    z-index: 2;
+    touch-action: none;
+}
+
+.arrow {
+    position: absolute;
+    color: #df3037;
+    font-size: 35px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.up { top: 0; left: 50%; transform: translateX(-50%); }
+.down { bottom: 0; left: 50%; transform: translateX(-50%); }
+.left { left: 0; top: 50%; transform: translateY(-50%); }
+.right { right: 0; top: 50%; transform: translateY(-50%); }
+
+.elbow-slider {
+    width: 50px;
+    background: #dce1ed;
+    border: 3px solid #173b9e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.elbow-slider input {
+    writing-mode: vertical-lr;
+    direction: rtl;
+    width: 28px;
+    height: 85%;
+    accent-color: #4549bd;
+}
+
+/* GRIP */
+
+.grip {
+    display: flex;
+    margin-top: 65px;
+}
+
+.grip button {
+    flex: 1;
+    padding: 12px 5px;
+    font-size: 15px;
+    border: 2px solid #484bc1;
+    background: #dce1ed;
+    color: #4549bd;
+}
+
+.grip button.selected {
+    background: #484bc1;
+    color: white;
+}
+
+.speed {
+    margin-top: 40px;
+    color: #172e78;
+    font-size: 12px;
+}
+
+.speed input {
+    width: 100%;
+    margin-top: 12px;
+    accent-color: #484bc1;
+}
+
+.stop-btn {
+    display: block;
+    width: 85%;
+    margin: 15px auto;
+    padding: 12px;
+    background: #e52d32;
+    color: white;
+    border: none;
+    font-size: 28px;
+}
+
+/* SAVED POSITIONS */
+
+.saved-content {
+    padding: 50px 18px;
+    min-height: 440px;
+}
+
+.saved-content h4 {
+    margin-bottom: 25px;
+}
+
+.position {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #4849b8;
+    color: white;
+    padding: 16px;
+    border-radius: 30px;
+    margin-bottom: 22px;
+    cursor: pointer;
+}
+
+.position button {
+    border: none;
+    background: transparent;
+    color: white;
+    font-weight: bold;
+}
+
+.bottom-actions {
+    display: flex;
+    margin-top: 80px;
+    padding: 10px;
+    border-top: 5px solid #e52d32;
+}
+
+.save-btn {
+    flex: 1;
+    background: #4849b8;
+    color: white;
+    border: none;
+    padding: 18px 5px;
+    font-size: 12px;
+}
+
+.bottom-actions .stop-btn {
+    width: 30%;
+    margin: 0;
+    font-size: 20px;
+}
+
+.status {
+    font-size: 12px;
+    color: #173b9e;
+    text-align: center;
+    padding: 8px;
+}
+
+@media(max-width:400px) {
+    .phone {
+        max-width: 100%;
+    }
+
+    .login-title {
+        font-size: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<!-- SCREEN 1: LOGIN -->
+
+<section class="screen active" id="login">
+
+    <div class="login-top">
+
+        <div class="brand">ARM / CONTROL</div>
+
+        <h1 class="login-title">
+            OPERATOR<br>LOGIN
+        </h1>
+
+        <svg class="arm-art" viewBox="0 0 300 160">
+
+            <line x1="5" y1="145" x2="295" y2="145"
+                  stroke="white" stroke-width="2"/>
+
+            <path d="M75 130 L60 65 L160 10 L225 55 L245 55 L245 90"
+                  stroke="white" stroke-width="3" fill="none"/>
+
+            <rect x="65" y="120" width="20" height="20" fill="#e52d32"/>
+            <rect x="50" y="55" width="20" height="20" fill="#e52d32"/>
+            <rect x="150" y="0" width="20" height="20" fill="#e52d32"/>
+
+            <path d="M225 55 L250 55 L250 75 L265 75"
+                  stroke="white" stroke-width="3" fill="none"/>
+
+            <path d="M35 130 L35 145 M35 130 L100 130 L100 145"
+                  stroke="white" stroke-width="2" fill="none"/>
+
+        </svg>
+
+    </div>
+
+    <div class="red-line"></div>
+
+    <div class="login-form">
+
+        <label>OPERATOR ID</label>
+        <input type="text" id="operator" placeholder="Enter Operator ID">
+
+        <label>PASSWORD</label>
+        <input type="password" id="password" placeholder="Enter Password">
+
+        <button class="red-btn full" onclick="loginUser()">
+            SIGN IN
+        </button>
+
+        <p class="forgot" onclick="alert('Please contact your administrator to reset your password.')">
+            FORGOT PASSWORD?
+        </p>
+
+        <p class="status" id="loginStatus"></p>
+
+    </div>
+
+</section>
+
+<!-- SCREEN 2: MANUAL MODE -->
+
+<section class="screen" id="manual">
+
+    <header class="blue-header">
+
+        <h2>MANUAL MODE</h2>
+
+        <button class="nav-btn" onclick="showScreen('saved')">
+            SAVED
+        </button>
+
+        <button class="nav-btn" onclick="showSettings()">
+            ☷ SETTINGS
+        </button>
+
+    </header>
+
+    <div class="red-line"></div>
+
+    <div class="angle-panel">
+
+        <div class="angle">
+            <small>BASE</small>
+            <strong id="baseValue">45°</strong>
+        </div>
+
+        <div class="angle">
+            <small>SHOULDER</small>
+            <strong id="shoulderValue">30°</strong>
+        </div>
+
+        <div class="angle">
+            <small>ELBOW</small>
+            <strong id="elbowValue">60°</strong>
+        </div>
+
+    </div>
+
+    <div class="control-area">
+
+        <div class="joystick-layout">
+
+            <div class="joystick" id="joystick">
+
+                <span class="arrow up">▲</span>
+                <span class="arrow down">▼</span>
+                <span class="arrow left">◀</span>
+                <span class="arrow right">▶</span>
+
+                <div class="joy-center" id="joyCenter"></div>
+
+            </div>
+
+            <div class="elbow-slider">
+
+                <input type="range" min="0" max="180"
+                       value="60" id="elbowSlider"
+                       oninput="changeElbow(this.value)">
+
+            </div>
+
+        </div>
+
+        <div class="grip">
+
+            <button id="openGrip" class="selected"
+                    onclick="setGrip('OPEN')">
+                Grip open
+            </button>
+
+            <button id="closeGrip"
+                    onclick="setGrip('CLOSED')">
+                Grip close
+            </button>
+
+        </div>
+
+        <div class="speed">
+
+            SPEED: <span id="speedValue">40</span>%
+
+            <input type="range" min="1" max="100"
+                   value="40" id="speedSlider"
+                   oninput="changeSpeed(this.value)">
+
+        </div>
+
+        <button class="stop-btn" onclick="emergencyStop()">
+            STOP
+        </button>
+
+        <p class="status" id="motionStatus">SYSTEM READY</p>
+
+    </div>
+
+</section>
+
+<!-- SCREEN 3: SAVED POSITIONS -->
+
+<section class="screen" id="saved">
+
+    <header class="blue-header">
+
+        <h2>SAVED</h2>
+
+        <button class="nav-btn" onclick="showScreen('manual')">
+            MANUAL MODE
+        </button>
+
+        <button class="nav-btn" onclick="showSettings()">
+            ☷ SETTINGS
+        </button>
+
+    </header>
+
+    <div class="red-line"></div>
+
+    <div class="saved-content">
+
+        <h4>SAVED POSITIONS</h4>
+
+        <div id="positionList">
+
+            <div class="position" onclick="loadPosition(90,90,90)">
+                <span>HOME</span>
+                <button>90°:90°:90°</button>
+            </div>
+
+            <div class="position" onclick="loadPosition(45,50,38)">
+                <span>TASK 1</span>
+                <button>45°:50°:38°</button>
+            </div>
+
+        </div>
+
+        <p class="status" id="savedStatus"></p>
+
+    </div>
+
+    <div class="bottom-actions">
+
+        <button class="save-btn" onclick="savePosition()">
+            SAVE CURRENT POSITION
+        </button>
+
+        <button class="stop-btn" onclick="emergencyStop()">
+            STOP
+        </button>
+
+    </div>
+
+</section>
+
+</div>
+
+<script>
+
+// ROBOT ARM VARIABLES
+
+let base = 45;
+let shoulder = 30;
+let elbow = 60;
+let speed = 40;
+let grip = "OPEN";
+let stopped = false;
+
+// SCREEN NAVIGATION
+
+function showScreen(screenId) {
+
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(screenId).classList.add("active");
+
+}
+
+// LOGIN
+
+function loginUser() {
+
+    let id = document.getElementById("operator").value.trim();
+    let password = document.getElementById("password").value;
+
+    if (id === "" || password === "") {
+
+        document.getElementById("loginStatus").innerText =
+            "Enter Operator ID and Password";
+
+        return;
+    }
+
+    document.getElementById("loginStatus").innerText =
+        "Login successful";
+
+    showScreen("manual");
+}
+
+// UPDATE DISPLAY
+
+function updateAngles() {
+
+    document.getElementById("baseValue").innerText =
+        base + "°";
+
+    document.getElementById("shoulderValue").innerText =
+        shoulder + "°";
+
+    document.getElementById("elbowValue").innerText =
+        elbow + "°";
+
+    document.getElementById("elbowSlider").value = elbow;
+
+}
+
+// JOYSTICK MOVEMENT
+
+const joystick = document.getElementById("joystick");
+const joyCenter = document.getElementById("joyCenter");
+
+let dragging = false;
+
+joystick.addEventListener("pointerdown", function(e) {
+
+    if (stopped) return;
+
+    dragging = true;
+    joystick.setPointerCapture(e.pointerId);
+    moveJoystick(e);
+
+});
+
+joystick.addEventListener("pointermove", function(e) {
+
+    if (dragging && !stopped) {
+        moveJoystick(e);
+    }
+
+});
+
+joystick.addEventListener("pointerup", function() {
+    dragging = false;
+    joyCenter.style.left = "50%";
+    joyCenter.style.top = "50%";
+});
+
+joystick.addEventListener("pointercancel", function() {
+    dragging = false;
+});
+
+function moveJoystick(e) {
+
+    const rect = joystick.getBoundingClientRect();
+
+    let x = e.clientX - rect.left;
+    let y = e.clientY - rect.top;
+
+    let centerX = rect.width / 2;
+    let centerY = rect.height / 2;
+
+    let dx = x - centerX;
+    let dy = y - centerY;
+
+    let max = Math.min(rect.width, rect.height) * 0.35;
+    let distance = Math.sqrt(dx * dx + dy * dy);
+
+    if (distance > max) {
+        dx = dx * max / distance;
+        dy = dy * max / distance;
+    }
+
+    joyCenter.style.left = (centerX + dx) + "px";
+    joyCenter.style.top = (centerY + dy) + "px";
+
+    let factor = speed / 100;
+
+    base = clamp(base + dx / max * factor * 3, 0, 180);
+
+    shoulder = clamp(
+        shoulder - dy / max * factor * 3,
+        0, 180
+    );
+
+    updateAngles();
+
+    document.getElementById("motionStatus").innerText =
+        "MANUAL MOVEMENT ACTIVE";
+
+}
+
+// CLAMP VALUES
+
+function clamp(value, min, max) {
+    return Math.round(Math.min(max, Math.max(min, value)));
+}
+
+// ELBOW CONTROL
+
+function changeElbow(value) {
+
+    if (stopped) return;
+
+    elbow = Number(value);
+
+    updateAngles();
+
+    document.getElementById("motionStatus").innerText =
+        "ELBOW ADJUSTED";
+
+}
+
+// SPEED CONTROL
+
+function changeSpeed(value) {
+
+    speed = Number(value);
+
+    document.getElementById("speedValue").innerText =
+        speed;
+
+}
+
+// GRIP CONTROL
+
+function setGrip(value) {
+
+    if (stopped) return;
+
+    grip = value;
+
+    document.getElementById("openGrip")
+        .classList.toggle("selected", value === "OPEN");
+
+    document.getElementById("closeGrip")
+        .classList.toggle("selected", value === "CLOSED");
+
+    document.getElementById("motionStatus").innerText =
+        "GRIP " + value;
+
+}
+
+// EMERGENCY STOP
+
+function emergencyStop() {
+
+    stopped = true;
+
+    dragging = false;
+
+    joyCenter.style.left = "50%";
+    joyCenter.style.top = "50%";
+
+    document.getElementById("motionStatus").innerText =
+        "EMERGENCY STOP ACTIVATED";
+
+    alert("ROBOT MOVEMENT STOPPED!");
+
+    let restart = confirm("Restart the simulated controls?");
+
+    if (restart) {
+
+        stopped = false;
+
+        document.getElementById("motionStatus").innerText =
+            "SYSTEM READY";
+
+    }
+
+}
+
+// SAVE POSITIONS
+
+function savePosition() {
+
+    let positions = JSON.parse(
+        localStorage.getItem("robotPositions") || "[]"
+    );
+
+    let name = prompt("Enter position name:");
+
+    if (!name || !name.trim()) return;
+
+    let position = {
+        name: name.trim(),
+        base: base,
+        shoulder: shoulder,
+        elbow: elbow
+    };
+
+    positions.push(position);
+
+    localStorage.setItem(
+        "robotPositions",
+        JSON.stringify(positions)
+    );
+
+    displayPositions();
+
+    document.getElementById("savedStatus").innerText =
+        "POSITION SAVED SUCCESSFULLY";
+
+}
+
+// DISPLAY SAVED POSITIONS
+
+function displayPositions() {
+
+    let positions = JSON.parse(
+        localStorage.getItem("robotPositions") || "[]"
+    );
+
+    let list = document.getElementById("positionList");
+
+    list.innerHTML = `
+        <div class="position" onclick="loadPosition(90,90,90)">
+            <span>HOME</span>
+            <button>90°:90°:90°</button>
+        </div>
+
+        <div class="position" onclick="loadPosition(45,50,38)">
+            <span>TASK 1</span>
+            <button>45°:50°:38°</button>
+        </div>
+    `;
+
+    positions.forEach((p,index) => {
+
+        let item = document.createElement("div");
+        item.className = "position";
+
+        let name = document.createElement("span");
+        name.textContent = p.name;
+
+        let load = document.createElement("button");
+        load.textContent =
+            `${p.base}°:${p.shoulder}°:${p.elbow}°`;
+
+        load.addEventListener("click", () => {
+            loadPosition(p.base,p.shoulder,p.elbow);
+        });
+
+        item.appendChild(name);
+        item.appendChild(load);
+
+        list.appendChild(item);
+
+    });
+
+}
+
+// LOAD POSITION
+
+function loadPosition(b,s,e) {
+
+    if (stopped) {
+        alert("Restart the controls before moving.");
+        return;
+    }
+
+    base = b;
+    shoulder = s;
+    elbow = e;
+
+    updateAngles();
+
+    showScreen("manual");
+
+    document.getElementById("motionStatus").innerText =
+        "SAVED POSITION LOADED";
+
+}
+
+// SETTINGS
+
+function showSettings() {
+
+    alert(
+        "ROBOT SETTINGS\n\n" +
+        "Base: " + base + "°\n" +
+        "Shoulder: " + shoulder + "°\n" +
+        "Elbow: " + elbow + "°\n" +
+        "Speed: " + speed + "%\n" +
+        "Grip: " + grip
+    );
+
+}
+
+// INITIALIZATION
+
+updateAngles();
+displayPositions();
+
+</script>
+
+</body>
+</html>
